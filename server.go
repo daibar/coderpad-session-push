@@ -51,6 +51,7 @@ func NewServer(store *Store) http.Handler {
 	mux.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusNoContent)
 	})
+	mux.Handle(sessionsPath, Authenticate(NewSessionReceiver(store)))
 	return mux
 }
 

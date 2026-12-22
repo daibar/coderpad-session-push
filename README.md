@@ -21,6 +21,7 @@ Our drivers charge their cars at stations run by other companies, called charge 
 | --- | --- |
 | `ocpi.go` | Session fields we use (a subset of OCPI), validation, response format |
 | `store.go` | In-memory stand-in for the database: sessions, month reports, transactions |
+| `sessions.go` | `PUT /ocpi/emsp/2.2.1/sessions/{country_code}/{party_id}/{session_id}`, where CPOs push session updates |
 | `server.go` | Authentication and routes |
 
 ## Run
