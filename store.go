@@ -2,7 +2,7 @@ package main
 
 import "sync"
 
-// MonthReport is what we owe all networks for one month.
+// MonthReport is what we owe all CPOs for one month.
 type MonthReport struct {
 	TotalCost    Decimal
 	SessionCount int

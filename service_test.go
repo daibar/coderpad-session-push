@@ -50,9 +50,9 @@ func TestInTx_KeepsNothingOnError(t *testing.T) {
 }
 
 func TestAuthenticate(t *testing.T) {
-	var gotNetwork Network
+	var gotCPO CPO
 	handler := Authenticate(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		gotNetwork = NetworkFromContext(r.Context())
+		gotCPO = CPOFromContext(r.Context())
 	}))
 	for token, wantStatus := range map[string]int{tokenB: http.StatusOK, "unknown": http.StatusUnauthorized} {
 		request := httptest.NewRequest(http.MethodGet, "/", nil)
@@ -63,7 +63,7 @@ func TestAuthenticate(t *testing.T) {
 			t.Errorf("%s: got HTTP %d, want %d", token, response.Code, wantStatus)
 		}
 	}
-	if gotNetwork.PartyID != "NWB" {
-		t.Errorf("got network %+v, want NWB", gotNetwork)
+	if gotCPO.PartyID != "CPB" {
+		t.Errorf("got CPO %+v, want CPB", gotCPO)
 	}
 }

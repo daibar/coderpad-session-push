@@ -23,7 +23,7 @@ const (
 	StatusReservation SessionStatus = "RESERVATION"
 )
 
-// Session is one charging session as the network describes it: a subset of the OCPI Session object.
+// Session is one charging session as the CPO describes it: a subset of the OCPI Session object.
 type Session struct {
 	CountryCode   string        `json:"country_code"`
 	PartyID       string        `json:"party_id"`
@@ -73,7 +73,7 @@ func (s Session) Key() SessionKey { return NewSessionKey(s.CountryCode, s.PartyI
 // Month returns the month the session started in, such as "2026-11".
 func (s Session) Month() string { return s.StartDateTime.Format("2006-01") }
 
-// Cost returns the session's total cost, or 0 if the network has not sent one.
+// Cost returns the session's total cost, or 0 if the CPO has not sent one.
 func (s Session) Cost() Decimal {
 	if s.TotalCost == nil {
 		return 0
@@ -81,7 +81,7 @@ func (s Session) Cost() Decimal {
 	return *s.TotalCost.ExclVAT
 }
 
-// SessionKey identifies a session across all networks.
+// SessionKey identifies a session across all CPOs.
 type SessionKey struct{ CountryCode, PartyID, ID string }
 
 // NewSessionKey builds a key. OCPI IDs are case-insensitive, so it upper-cases them.
